@@ -29,7 +29,9 @@ h1{font:600 clamp(26px,5vw,36px)/1.1 var(--font-display);margin:0 0 6px;text-wra
 input,select{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:9px 10px;min-width:0}
 input{flex:1 1 240px}select{flex:0 1 220px}
 .count{color:var(--muted);font-size:13px;margin:0 0 8px}
-ul{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+ul{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:0 0 6px 6px;background:var(--surface)}
+.head{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,170px) minmax(0,130px);gap:4px 12px;padding:8px 12px;border:1px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0;background:var(--bg);font:600 12px var(--font-body);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.head span:nth-child(3),.head span:nth-child(4){text-align:right}
 li{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,170px) minmax(0,130px);gap:4px 12px;padding:10px 12px;border-top:1px solid var(--line);align-items:baseline}
 li:first-child{border-top:0}
 .chip{font:600 12px var(--font-body);color:var(--accent-fg);background:var(--c);border-radius:4px;text-align:center;padding:2px 0;align-self:start}
@@ -40,7 +42,7 @@ li:first-child{border-top:0}
 .empty{padding:24px;color:var(--muted);text-align:center}
 .more{margin:12px 0;font:inherit;padding:9px 16px;border-radius:6px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
 .note{margin-top:20px;font-size:13px;color:var(--muted);max-width:70ch}
-@media (max-width:700px){.levels{grid-template-columns:repeat(3,1fr)}li{grid-template-columns:40px minmax(0,1fr)}.meta,.regs{grid-column:2;text-align:left;justify-content:flex-start}}
+@media (max-width:700px){.head{display:none}ul{border-radius:6px}.meta::before{content:"Signatura: ";font-weight:600}.regs::before{content:"Nº registro:";font-size:12px;font-weight:600;color:var(--muted);align-self:center}.levels{grid-template-columns:repeat(3,1fr)}li{grid-template-columns:40px minmax(0,1fr)}.meta,.regs{grid-column:2;text-align:left;justify-content:flex-start}}
 </style>
 <div class="wrap">
 <h1 id="h1">Biblioteca de idiomas EOI Elx</h1>
@@ -54,6 +56,7 @@ li:first-child{border-top:0}
 </div>
 <p class="count" id="count"></p>
 <p class="count">Cada número de registro corresponde a un ejemplar distinto del mismo título.</p>
+<div class="head" aria-hidden="true"><span>Nivel</span><span>Título · Autor</span><span>Signatura</span><span>Nº registro</span></div>
 <ul id="list"></ul>
 <button class="more" id="more" hidden>Mostrar más</button>
 <p class="note" id="note"></p>
@@ -73,7 +76,7 @@ function setLang(k,keep){
  lang=k;const L=LANGS[k];DATA=L.data;DESC=L.desc;lvl="";q="";gen="";shown=60;$("q").value="";
  try{history.replaceState(null,"","#"+k)}catch(e){}
  document.title=L.name+" en la biblioteca EOI Elx";
- $("sub").textContent="Libros de "+L.name.toLowerCase()+" disponibles para préstamo, ordenados por nivel del MCER. Busca por título o autor y anota la signatura para localizar el libro en la estantería.";
+ $("sub").textContent="Libros de "+L.name.toLowerCase()+" disponibles para préstamo, ordenados por nivel del MCER.";
  $("note").textContent=L.note;
  $("levels").innerHTML="";
  LV.forEach(([l,n])=>{const b=document.createElement("button");b.className="lv";b.dataset.l=l;b.innerHTML=`<b>${l==="A2"?"A1-A2":(l||"Todos")}</b><span>${n} · ${cnt(l)}</span>`;b.onclick=()=>{lvl=l;shown=60;render()};$("levels").appendChild(b)});
